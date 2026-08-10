@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>md2ebook · 铅字与纸张的装帧工坊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Karla:ital,wght@0,300..800;1,300..800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 纸张噪点与氛围层 -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="inkblot inkblot--left" aria-hidden="true"></div>
+  <div class="inkblot inkblot--right" aria-hidden="true"></div>
+
+  <main class="press">
+    <header class="masthead">
+      <p class="masthead__kicker">EST. 2026 · PANDOC × CALIBRE PRESS</p>
+      <h1 class="masthead__title">
+        md<span class="amp">→</span>ebook
+      </h1>
+      <p class="masthead__sub">
+        把 Markdown 手稿，装订成 <em>epub</em> 与 <em>mobi</em> 两种开本的电子书。
+      </p>
+      <div class="statusline" id="statusline">
+        <span class="status-chip" id="chip-pandoc">pandoc 检测中…</span>
+        <span class="status-chip" id="chip-calibre">calibre 检测中…</span>
+      </div>
+    </header>
+
+    <section class="sheet">
+      <div class="sheet__edge" aria-hidden="true"></div>
+
+      <!-- 第一步：稿件来源 -->
+      <fieldset class="step step--source" id="step-source">
+        <legend><span class="step__no">Ⅰ</span> 交付手稿</legend>
+
+        <div class="mode-tabs" role="tablist" aria-label="内容来源">
+          <button type="button" class="mode-tab is-active" id="tab-file" role="tab" aria-selected="true">上传文件</button>
+          <button type="button" class="mode-tab" id="tab-paste" role="tab" aria-selected="false">粘贴文本</button>
+        </div>
+
+        <div
+          class="dropzone"
+          id="dropzone"
+          tabindex="0"
+          role="button"
+          aria-label="点击或拖拽上传 Markdown 文件"
+        >
+          <input type="file" id="file-input" accept=".md,.markdown" hidden />
+          <div class="dropzone__art" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 6h18l8 8v28H12z" />
+              <path d="M30 6v8h8" />
+              <path d="M18 26h12M18 31h12M18 36h8" />
+            </svg>
+          </div>
+          <p class="dropzone__hint" id="dropzone-hint">
+            将 <code>.md</code> / <code>.markdown</code> 文件拖到这里，或点击选择
+          </p>
+          <p class="dropzone__picked" id="picked-file" hidden></p>
+        </div>
+
+        <div class="paste-wrap is-hidden" id="paste-wrap">
+          <textarea
+            id="paste-area"
+            rows="12"
+            spellcheck="false"
+            placeholder="在此粘贴 Markdown 全文…（YAML front-matter 由 pandoc 原生支持）"
+            aria-label="粘贴 Markdown 内容"
+          ></textarea>
+        </div>
+      </fieldset>
+
+      <!-- 第二、三步：扉页与开本（宽屏时并入右栏） -->
+      <div class="sheet__meta">
+      <fieldset class="step">
+        <legend><span class="step__no">Ⅱ</span> 扉页题署</legend>
+        <div class="field-grid">
+          <label class="field">
+            <span class="field__label">书名 <em>选填</em></span>
+            <input type="text" id="book-title" placeholder="留空则由 pandoc 默认处理" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span class="field__label">作者 <em>选填</em></span>
+            <input type="text" id="book-author" placeholder="例如：佚名" autocomplete="off" />
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- 第三步：开本 -->
+      <fieldset class="step">
+        <legend><span class="step__no">Ⅲ</span> 选择开本</legend>
+        <div class="formats">
+          <label class="stamp" for="fmt-epub">
+            <input type="checkbox" id="fmt-epub" checked />
+            <span class="stamp__seal">EPUB</span>
+            <span class="stamp__desc">通用开放格式，阅读器大多支持</span>
+          </label>
+          <label class="stamp" for="fmt-mobi">
+            <input type="checkbox" id="fmt-mobi" />
+            <span class="stamp__seal">MOBI</span>
+            <span class="stamp__desc" id="mobi-desc">Kindle 经典格式，需 calibre 装订</span>
+          </label>
+        </div>
+      </fieldset>
+      </div>
+
+      <!-- 压印 -->
+      <div class="imprint-row">
+        <button type="button" class="imprint-btn" id="convert-btn">
+          <span class="imprint-btn__face">开始装帧</span>
+          <span class="imprint-btn__spinner" aria-hidden="true"></span>
+        </button>
+        <p class="imprint-note">转换中，mobi 格式可能耗时较长</p>
+      </div>
+
+      <div class="ledger" id="ledger" aria-live="polite"></div>
+    </section>
+
+    <footer class="colophon">
+      排印 · pandoc 3.x&emsp;装订 · calibre ebook-convert&emsp;样张见 <code>samples/demo.md</code>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

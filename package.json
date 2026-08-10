@@ -1,0 +1,13 @@
+{
+  "name": "md2ebook",
+  "version": "1.0.0",
+  "description": "Markdown 转电子书（epub/mobi）Web 应用",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
